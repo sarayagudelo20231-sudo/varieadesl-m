@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { ancheta, indice } = Astro.props;
-const precio = precioCOP(ancheta.precioDesde);
+const precio = ancheta.precioDesde ? precioCOP(ancheta.precioDesde) : undefined;
 const pedido = enlaceWhatsApp(mensajeAncheta(ancheta.nombre, precio));
 const etiquetas = ancheta.ocasiones.map((id) => ocasionPorId(id)?.nombreCorto).filter(Boolean);
 ---
@@ -22,15 +22,17 @@ const etiquetas = ancheta.ocasiones.map((id) => ocasionPorId(id)?.nombreCorto).f
 <article
   class="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-lila/60 transition duration-200 hover:-translate-y-1 hover:ring-2 hover:ring-lila"
 >
-  <div class="relative aspect-[4/3] overflow-hidden">
+  <div class="relative aspect-square overflow-hidden bg-fondo">
     {
       ancheta.imagen ? (
         <Image
           src={ancheta.imagen}
-          alt={`Ancheta ${ancheta.nombre}`}
+          alt={ancheta.alt ?? ancheta.nombre}
           widths={[400, 720]}
+          quality={70}
           sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
           class="size-full object-cover"
+          style={ancheta.encuadre ? `object-position: ${ancheta.encuadre}` : undefined}
         />
       ) : (
         <PlaceholderAncheta tono={indice} nombre={ancheta.nombre} />
@@ -63,15 +65,33 @@ const etiquetas = ancheta.ocasiones.map((id) => ocasionPorId(id)?.nombreCorto).f
       }
     </ul>
 
-    <div class="mt-auto flex items-end justify-between gap-4 pt-6">
-      <p class="leading-tight">
-        <span class="block text-xs font-medium tracking-wider uppercase">Desde</span>
-        <span class="font-display text-2xl font-black text-tinta">{precio}</span>
-      </p>
-      <Boton href={pedido} variante="morado" tamano="sm" externo aria-label={`Pedir ${ancheta.nombre} por WhatsApp`}>
-        <Icono nombre="whatsapp" class="size-4.5" />
-        Pedir
-      </Boton>
-    </div>
+    {
+      precio ? (
+        <div class="mt-auto flex items-end justify-between gap-4 pt-6">
+          <p class="leading-tight">
+            <span class="block text-xs font-medium tracking-wider uppercase">Desde</span>
+            <span class="font-display text-2xl font-black text-tinta">{precio}</span>
+          </p>
+          <Boton href={pedido} variante="morado" tamano="sm" externo aria-label={`Pedir ${ancheta.nombre} por WhatsApp`}>
+            <Icono nombre="whatsapp" class="size-4.5" />
+            Pedir
+          </Boton>
+        </div>
+      ) : (
+        <div class="mt-auto pt-6">
+          <Boton
+            href={pedido}
+            variante="morado"
+            tamano="sm"
+            externo
+            class="w-full"
+            aria-label={`Cotizar ${ancheta.nombre} por WhatsApp`}
+          >
+            <Icono nombre="whatsapp" class="size-4.5" />
+            Cotizar por WhatsApp
+          </Boton>
+        </div>
+      )
+    }
   </div>
 </article>

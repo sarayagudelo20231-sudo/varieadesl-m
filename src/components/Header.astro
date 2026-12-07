@@ -8,6 +8,7 @@ import { negocio } from '../data/negocio';
 const enlaces = [
   { href: '#ocasiones', texto: 'Ocasiones' },
   { href: '#catalogo', texto: 'Catálogo' },
+  { href: '#variedades', texto: 'Variedades' },
   { href: '#como-pedir', texto: 'Cómo pedir' },
   { href: '#contacto', texto: 'Contacto' },
 ];
@@ -16,11 +17,11 @@ const enlaces = [
 <header class="sticky top-0 z-40 border-b border-lila/50 bg-white/90 backdrop-blur-md">
   <div class="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
     <a href="#inicio" aria-label={`${negocio.nombre}, ir al inicio`} class="shrink-0">
-      <LogoHorizontal conEslogan />
+      <LogoHorizontal />
     </a>
 
-    <nav aria-label="Principal" class="hidden md:block">
-      <ul class="flex items-center gap-7 font-display text-[0.95rem] font-extrabold text-tinta">
+    <nav aria-label="Principal" class="hidden lg:block">
+      <ul class="flex items-center gap-6 font-display text-[0.95rem] font-extrabold whitespace-nowrap text-tinta">
         {
           enlaces.map((e) => (
             <li>
@@ -42,7 +43,7 @@ const enlaces = [
       </span>
       <button
         type="button"
-        class="grid size-11 place-items-center rounded-full text-tinta transition-colors hover:bg-fondo md:hidden"
+        class="grid size-11 place-items-center rounded-full text-tinta transition-colors hover:bg-fondo lg:hidden"
         aria-expanded="false"
         aria-controls="menu-movil"
         data-menu-boton
@@ -54,7 +55,7 @@ const enlaces = [
     </div>
   </div>
 
-  <div id="menu-movil" class="hidden border-t border-lila/50 bg-white md:hidden" data-menu>
+  <div id="menu-movil" class="hidden border-t border-lila/50 bg-white lg:hidden" data-menu>
     <nav aria-label="Menú móvil" class="mx-auto max-w-6xl px-4 py-4 sm:px-6">
       <ul class="flex flex-col font-display text-lg font-extrabold text-tinta">
         {
@@ -100,7 +101,7 @@ const enlaces = [
         boton.focus();
       }
     });
-    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
       if (e.matches) cambiar(false);
     });
   }

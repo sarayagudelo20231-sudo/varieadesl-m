@@ -18,6 +18,8 @@ export interface Ocasion {
   descripcion: string;
   icono: NombreIcono;
   color: ColorAcento;
+  /** Completa la frase «quiero una ancheta para…» del mensaje de WhatsApp. */
+  paraQuien: string;
 }
 
 export const ocasiones: Ocasion[] = [
@@ -28,6 +30,7 @@ export const ocasiones: Ocasion[] = [
     descripcion: 'Desayunos sorpresa y anchetas para celebrar un año más.',
     icono: 'pastel',
     color: 'amarillo',
+    paraQuien: 'un cumpleaños',
   },
   {
     id: 'amor-amistad',
@@ -36,6 +39,7 @@ export const ocasiones: Ocasion[] = [
     descripcion: 'Detalles románticos y para los amigos que siempre están.',
     icono: 'corazon',
     color: 'morado',
+    paraQuien: 'amor y amistad',
   },
   {
     id: 'mama-papa',
@@ -44,6 +48,7 @@ export const ocasiones: Ocasion[] = [
     descripcion: 'Para consentir a quienes nos lo han dado todo.',
     icono: 'flor',
     color: 'turquesa',
+    paraQuien: 'el día de la madre o del padre',
   },
   {
     id: 'aniversario',
@@ -52,6 +57,7 @@ export const ocasiones: Ocasion[] = [
     descripcion: 'Celebra cada año juntos con un regalo inolvidable.',
     icono: 'anillos',
     color: 'lila',
+    paraQuien: 'un aniversario',
   },
   {
     id: 'grados',
@@ -60,6 +66,7 @@ export const ocasiones: Ocasion[] = [
     descripcion: 'Felicita sus logros con un detalle que se recuerde.',
     icono: 'birrete',
     color: 'amarillo',
+    paraQuien: 'un grado',
   },
   {
     id: 'navidad-empresas',
@@ -68,6 +75,7 @@ export const ocasiones: Ocasion[] = [
     descripcion: 'Anchetas navideñas y regalos corporativos por cantidad.',
     icono: 'regalo',
     color: 'turquesa',
+    paraQuien: 'Navidad o para empresa',
   },
 ];
 

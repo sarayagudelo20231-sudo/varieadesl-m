@@ -12,6 +12,8 @@ const chip =
   'rounded-full border-2 border-lila bg-white px-4 py-2 text-sm font-semibold text-tinta transition-colors hover:border-morado aria-pressed:border-morado aria-pressed:bg-morado aria-pressed:text-white';
 
 const mensajePersonalizada = `Hola ${negocio.nombre} 💜, quiero armar una ancheta personalizada.`;
+const enlaceOcasion = (paraQuien: string) =>
+  enlaceWhatsApp(`Hola ${negocio.nombre} 💜, quiero una ancheta para ${paraQuien}. ¿Qué opciones tienen?`);
 ---
 
 <section id="catalogo" aria-labelledby="titulo-catalogo" class="bg-fondo py-20 sm:py-24">
@@ -19,8 +21,8 @@ const mensajePersonalizada = `Hola ${negocio.nombre} 💜, quiero armar una anch
     <EncabezadoSeccion
       id="titulo-catalogo"
       eyebrow="02 · Catálogo"
-      titulo="Nuestras anchetas"
-      descripcion="Puedes cambiar productos, colores y el mensaje de la tarjeta. Los precios son de referencia y varían según lo que elijas."
+      titulo="Anchetas y detalles"
+      descripcion="Todo se arma a mano y se adapta a ti: cambiamos productos, colores y el mensaje. Escríbenos y te damos el precio según lo que elijas."
     />
 
     <!-- Los filtros aparecen solo con JavaScript; sin JS se ven todas las anchetas. -->
@@ -28,7 +30,13 @@ const mensajePersonalizada = `Hola ${negocio.nombre} 💜, quiero armar una anch
       <button type="button" class={chip} data-filtro="todas" aria-pressed="true">Todas</button>
       {
         ocasiones.map((o) => (
-          <button type="button" class={chip} data-filtro={o.id} aria-pressed="false">
+          <button
+            type="button"
+            class={chip}
+            data-filtro={o.id}
+            data-enlace={enlaceOcasion(o.paraQuien)}
+            aria-pressed="false"
+          >
             {o.nombreCorto}
           </button>
         ))
@@ -46,6 +54,26 @@ const mensajePersonalizada = `Hola ${negocio.nombre} 💜, quiero armar una anch
         ))
       }
     </ul>
+
+    <!-- Se muestra cuando una ocasión todavía no tiene anchetas en el catálogo. -->
+    <div
+      class="flex flex-col items-center gap-5 rounded-[1.75rem] bg-white p-8 text-center ring-1 ring-lila/60 sm:p-10"
+      data-sin-resultados
+      hidden
+    >
+      <span class="grid size-14 place-items-center rounded-2xl bg-amarillo text-tinta">
+        <Icono nombre="regalo" class="size-7" />
+      </span>
+      <p class="max-w-md text-lg">
+        <strong class="font-display font-extrabold text-tinta">Para esta ocasión la armamos a tu medida.</strong>
+        <br />
+        Cuéntanos para quién es y tu presupuesto, y te mostramos opciones.
+      </p>
+      <Boton href={enlaceWhatsApp(mensajePersonalizada)} variante="morado" externo data-sin-resultados-enlace>
+        <Icono nombre="whatsapp" />
+        Pedir opciones
+      </Boton>
+    </div>
 
     <div
       class="mt-12 flex flex-col items-center gap-5 rounded-[1.75rem] border-2 border-dashed border-lila bg-white p-6 text-center sm:flex-row sm:justify-between sm:p-8 sm:text-left"
@@ -66,6 +94,8 @@ const mensajePersonalizada = `Hola ${negocio.nombre} 💜, quiero armar una anch
 <script>
   const grupo = document.querySelector<HTMLElement>('[data-filtros]');
   const estado = document.querySelector<HTMLElement>('[data-filtro-estado]');
+  const vacio = document.querySelector<HTMLElement>('[data-sin-resultados]');
+  const enlaceVacio = document.querySelector<HTMLAnchorElement>('[data-sin-resultados-enlace]');
   const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
   const items = [...document.querySelectorAll<HTMLElement>('[data-ocasiones]')];
 
@@ -77,7 +107,18 @@ const mensajePersonalizada = `Hola ${negocio.nombre} 💜, quiero armar una anch
       if (coincide) visibles++;
     }
     for (const chip of chips) chip.setAttribute('aria-pressed', String(chip.dataset.filtro === id));
-    if (estado) estado.textContent = `${visibles} ${visibles === 1 ? 'ancheta' : 'anchetas'}`;
+
+    // Sin anchetas para esa ocasión: mensaje con WhatsApp ya escrito para esa ocasión.
+    const activo = chips.find((c) => c.dataset.filtro === id);
+    if (vacio) vacio.hidden = visibles > 0;
+    if (enlaceVacio && activo?.dataset.enlace) enlaceVacio.href = activo.dataset.enlace;
+
+    if (estado) {
+      estado.textContent =
+        visibles === 0
+          ? 'Todavía no hay anchetas para esta ocasión; puedes pedir una a tu medida.'
+          : `${visibles} ${visibles === 1 ? 'ancheta' : 'anchetas'}`;
+    }
   }
 
   if (grupo) {

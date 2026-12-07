@@ -33,16 +33,19 @@ Se publica en **Cloudflare Workers** como sitio estático (ver [Publicación](#p
 
 Todo el texto que cambia con frecuencia está en `src/data/`:
 
-- **`negocio.ts`** — WhatsApp, Instagram, ciudad, zona de entrega y horario.
-- **`catalogo.ts`** — las anchetas: nombre, descripción, precio desde, ocasiones e "incluye".
+- **`negocio.ts`** — WhatsApp, ciudad, zona de entrega y horario.
+- **`catalogo.ts`** — las anchetas y detalles: nombre, descripción, ocasiones, "incluye", foto y
+  precio desde (opcional; sin precio, la tarjeta invita a cotizar por WhatsApp).
+- **`variedades.ts`** — los productos de la tienda por categoría (perfumes, bisutería, peluches,
+  hogar, cuidado personal), cada una con una foto principal y tres pequeñas.
 - **`ocasiones.ts`** — las ocasiones que aparecen en la página y en los filtros del catálogo.
 
-Lo que dice `// TODO: dato real` es de ejemplo y hay que reemplazarlo.
+### Fotos
 
-### Agregar fotos de las anchetas
+Las fotos están en `src/assets/anchetas/` y `src/assets/variedades/`. Para cambiar o agregar una:
 
-1. Guarda la foto en `src/assets/anchetas/` (JPG o PNG, idealmente horizontal 4:3).
-2. En `src/data/catalogo.ts`, impórtala y asígnala al producto:
+1. Guarda la foto en la carpeta (JPG o PNG). En el catálogo se ve en formato cuadrado.
+2. En el archivo de datos, impórtala y asígnala:
 
    ```ts
    import desayuno from '../assets/anchetas/desayuno.jpg';
@@ -50,7 +53,10 @@ Lo que dice `// TODO: dato real` es de ejemplo y hay que reemplazarlo.
    { id: 'desayuno-sorpresa', nombre: 'Desayuno sorpresa', imagen: desayuno, /* … */ }
    ```
 
-Astro la optimiza sola. Mientras no haya foto se muestra una ilustración de caja de regalo.
+3. Si es vertical u horizontal, usa `encuadre` para elegir qué parte se ve (por ejemplo `'50% 80%'`).
+
+Astro la optimiza sola. Antes de subir una foto, revisa que no se lean nombres, mensajes privados
+ni datos personales (en tarjetas, pantallas o etiquetas).
 
 ## Marca
 
@@ -74,8 +80,9 @@ reemplaza los PNG conservando los nombres: `logo-color.png`, `logo-negativo.png`
 ```
 src/
   assets/brand/     logo a color, negativo e icono del moño
-  assets/anchetas/  fotos de los productos
-  components/       secciones de la página (Header, Hero, Ocasiones, Catalogo, ComoPedir…)
+  assets/anchetas/  fotos de las anchetas y detalles
+  assets/variedades/ fotos de los productos de la tienda
+  components/       secciones de la página (Header, Hero, Ocasiones, Catalogo, Variedades, ComoPedir…)
   data/             contenido editable
   layouts/Base.astro  <head>: SEO, Open Graph, fuentes
   lib/              enlaces de WhatsApp, formato de precios, rutas

@@ -19,7 +19,7 @@ const tonos = [
 const t = tonos[tono % tonos.length];
 ---
 
-<svg viewBox="0 0 400 300" class="size-full" role="img" aria-label={`Ilustración de la ancheta ${nombre}`}>
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" class="size-full" role="img" aria-label={`Ilustración de la ancheta ${nombre}`}>
   <rect width="400" height="300" fill={t.fondo}></rect>
   <!-- brillos -->
   <g stroke="#FFD93B" stroke-width="9" stroke-linecap="round">

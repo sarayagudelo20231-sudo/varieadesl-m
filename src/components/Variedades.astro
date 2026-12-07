@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import EncabezadoSeccion from './ui/EncabezadoSeccion.astro';
+import Boton from './ui/Boton.astro';
+import Icono from './ui/Icono.astro';
+import Brillos from './graficos/Brillos.astro';
+import Corazon from './graficos/Corazon.astro';
+import { variedades } from '../data/variedades';
+import { enlaceWhatsApp, mensajeVariedad } from '../lib/whatsapp';
+import { negocio } from '../data/negocio';
+
+const mensajeOtro = `Hola ${negocio.nombre} 💜, estoy buscando un producto y quiero saber si lo tienen.`;
+---
+
+<section id="variedades" aria-labelledby="titulo-variedades" class="py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <EncabezadoSeccion
+      id="titulo-variedades"
+      eyebrow="03 · Variedades"
+      titulo="Mucho más en la tienda"
+      descripcion="Productos para sumar a tu regalo o para ti. Pregunta por disponibilidad y precios por WhatsApp."
+    />
+
+    <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        variedades.map((v) => (
+          <li>
+            <article class="flex h-full flex-col rounded-[1.75rem] bg-fondo p-3">
+              <Image
+                src={v.portada.src}
+                alt={v.portada.alt}
+                widths={[400, 720]}
+                quality={70}
+                sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 90vw"
+                class="aspect-[4/3] w-full rounded-[1.25rem] object-cover"
+                style={v.portada.encuadre ? `object-position: ${v.portada.encuadre}` : undefined}
+              />
+              <ul class="mt-3 grid grid-cols-3 gap-3" aria-label={`Más fotos de ${v.nombre.toLowerCase()}`}>
+                {v.fotos.map((f) => (
+                  <li>
+                    <Image
+                      src={f.src}
+                      alt={f.alt}
+                      widths={[160, 260]}
+                      quality={70}
+                      sizes="(min-width: 1024px) 105px, (min-width: 640px) 14vw, 28vw"
+                      class="aspect-square w-full rounded-2xl object-cover"
+                      style={f.encuadre ? `object-position: ${f.encuadre}` : undefined}
+                    />
+                  </li>
+                ))}
+              </ul>
+              <div class="flex flex-1 flex-col px-3 pt-5 pb-3">
+                <h3 class="text-xl font-extrabold">{v.nombre}</h3>
+                <p class="mt-2 text-[0.95rem]">{v.descripcion}</p>
+                <div class="mt-auto pt-5">
+                  <Boton
+                    href={enlaceWhatsApp(mensajeVariedad(v.sobre))}
+                    variante="contorno"
+                    tamano="sm"
+                    externo
+                    aria-label={`Preguntar por ${v.sobre} por WhatsApp`}
+                  >
+                    <Icono nombre="whatsapp" class="size-4.5" />
+                    Preguntar
+                  </Boton>
+                </div>
+              </div>
+            </article>
+          </li>
+        ))
+      }
+
+      <li>
+        <div class="relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-[1.75rem] bg-morado p-8">
+          <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+            <Brillos class="absolute top-7 left-7 size-12 motion-safe:animate-titilar" />
+            <Corazon variante="linea-turquesa" class="absolute top-10 right-9 size-10 rotate-12" />
+            <Brillos color="blanco" class="absolute top-28 right-[38%] size-9 rotate-180 opacity-60" />
+          </div>
+          <h3 class="relative text-2xl leading-tight font-black text-white">
+            ¿Buscas algo en especial?
+            <span class="mt-1 block font-script text-[0.9em] font-normal text-amarillo">Pregúntanos.</span>
+          </h3>
+          <p class="relative mt-3 text-white/90">Tenemos más productos de los que caben aquí.</p>
+          <Boton href={enlaceWhatsApp(mensajeOtro)} variante="amarillo" externo class="relative mt-6 self-start">
+            <Icono nombre="whatsapp" />
+            Escribir por WhatsApp
+          </Boton>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
